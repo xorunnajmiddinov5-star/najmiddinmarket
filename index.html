@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAJMIDDIN MARKET — Kirish</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="login-wrap">
+  <!-- Brend tomoni -->
+  <div class="brand-side">
+    <div class="brand-mark"><span>N</span></div>
+    <div class="brand-title">NAJMIDDIN<br>MARKET</div>
+    <div class="brand-sub">Ishonchli onlayn do'kon — sifatli mahsulotlar, tez yetkazib berish.</div>
+  </div>
+
+  <!-- Login formasi -->
+  <div class="form-side">
+    <div class="login-card">
+      <h2>Xush kelibsiz</h2>
+      <p class="hint">Davom etish uchun rolingizni tanlang</p>
+
+      <div class="role-switch">
+        <button type="button" data-role="admin">👨‍💼 Admin</button>
+        <button type="button" data-role="buyer">🛒 Oluvchi</button>
+      </div>
+
+      <div class="error-msg" id="errorMsg"></div>
+
+      <!-- Faqat Admin tanlanganda ko'rinadi -->
+      <div id="adminLoginBox" class="hidden">
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginInput">Login</label>
+            <input type="text" id="loginInput" placeholder="admin" autocomplete="username">
+          </div>
+          <div class="field">
+            <label for="passInput">Parol</label>
+            <input type="password" id="passInput" placeholder="Parolingiz" autocomplete="current-password">
+          </div>
+          <button type="submit" class="btn-primary">Kirish</button>
+        </form>
+
+        <button type="button" class="btn-link" id="forgotBtn">Parolni esdan chiqardingizmi?</button>
+
+        <div class="demo-note">
+          <strong>Demo:</strong> Admin uchun — login: <code>admin</code>, parol: <code>admin123</code>.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Parolni tiklash modali -->
+<div class="modal-overlay" id="resetModal">
+  <div class="modal-box">
+    <h3>Parolni tiklash</h3>
+    <p>Demo rejim: hozircha faqat sinov uchun. Keyinchalik telefon yoki email orqali tasdiqlash qo'shiladi.</p>
+
+    <div class="success-box" id="resetSuccess">Tiklash havolasi yuborildi (demo).</div>
+
+    <form id="resetForm">
+      <div class="field">
+        <label>Telefon raqam yoki email</label>
+        <input type="text" placeholder="+998 90 123 45 67" required>
+      </div>
+      <button type="submit" class="btn-primary">Yuborish</button>
+    </form>
+    <button type="button" class="modal-close" id="modalClose">Yopish</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+<script>initLoginPage();</script>
+</body>
+</html>

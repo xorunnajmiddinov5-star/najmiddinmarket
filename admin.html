@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAJMIDDIN MARKET — Admin panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo"><span class="dot"></span> NAJMIDDIN MARKET · Admin</div>
+  <div class="right">
+    <span>👨‍💼 <span id="adminName"></span></span>
+    <button class="btn-ghost" id="logoutBtn">Chiqish</button>
+  </div>
+</div>
+<div class="ikat-strip"></div>
+
+<div class="container">
+  <div class="page-title">Admin panel</div>
+  <div class="page-sub">Mahsulotlarni boshqaring va buyurtmalarni kuzating</div>
+
+  <div class="tabs">
+    <button class="active" data-target="productsPanel">📦 Mahsulotlar</button>
+    <button data-target="ordersPanel">🧾 Buyurtmalar</button>
+  </div>
+
+  <!-- MAHSULOTLAR -->
+  <div class="tab-panel" id="productsPanel">
+    <div class="card" style="margin-bottom:24px">
+      <h3 id="formTitle" style="margin-bottom:16px">Yangi mahsulot qo'shish</h3>
+      <form id="productForm">
+        <input type="hidden" id="editId">
+        <div class="form-grid">
+          <div class="field">
+            <label>Mahsulot nomi</label>
+            <input type="text" id="pName" required>
+          </div>
+          <div class="field">
+            <label>Narxi (so'm)</label>
+            <input type="number" id="pPrice" min="0" required>
+          </div>
+          <div class="field full">
+            <label>Tavsif</label>
+            <input type="text" id="pDesc" placeholder="Qisqacha ma'lumot">
+          </div>
+          <div class="field full">
+            <label>Mahsulot rasmi</label>
+            <input type="file" id="pImage" accept="image/*">
+          </div>
+        </div>
+        <div style="display:flex;gap:10px">
+          <button type="submit" class="btn-primary" style="width:auto;padding:12px 22px">Saqlash</button>
+          <button type="button" id="cancelEdit" class="btn-sm hidden" style="max-width:140px">Bekor qilish</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="products-grid" id="adminProductsGrid"></div>
+  </div>
+
+  <!-- BUYURTMALAR -->
+  <div class="tab-panel hidden" id="ordersPanel">
+    <div class="card">
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Xaridor</th><th>Mahsulotlar</th><th>Summa</th><th>Holat</th></tr>
+        </thead>
+        <tbody id="ordersBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+<script>initAdminPage();</script>
+</body>
+</html>

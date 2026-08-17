@@ -1,0 +1,544 @@
+/* ===== NAJMIDDIN MARKET — umumiy uslublar ===== */
+:root{
+  --teal-900:#0E3B36;
+  --teal-700:#155E52;
+  --teal-600:#1B7566;
+  --gold-500:#D9A441;
+  --gold-600:#C08B2A;
+  --ivory:#FAF7F0;
+  --paper:#FFFFFF;
+  --ink:#1E2622;
+  --ink-soft:#5B6B64;
+  --line:#E4DFD2;
+  --danger:#C1462F;
+  --ok:#2F8F5B;
+  --radius:14px;
+  --shadow:0 10px 30px rgba(14,59,54,.12);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+.hidden{display:none !important}
+html{overflow-x:hidden;width:100%}
+body{background:var(--ivory);color:var(--ink);min-height:100vh;line-height:1.4;overflow-x:hidden;width:100%}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+input{font-family:inherit}
+
+/* Zigzag/ikat naqsh — brend imzosi */
+.ikat-strip{
+  height:10px;
+  background:
+    linear-gradient(135deg, var(--gold-500) 25%, transparent 25%) 0 0/16px 16px,
+    linear-gradient(225deg, var(--gold-500) 25%, transparent 25%) 0 0/16px 16px;
+  opacity:.9;
+}
+
+/* ===== LOGIN SAHIFASI ===== */
+.login-wrap{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1.1fr 1fr;
+}
+@media (max-width:860px){
+  .login-wrap{grid-template-columns:1fr}
+  .brand-side{min-height:220px}
+}
+
+.brand-side{
+  background:radial-gradient(circle at 20% 15%, var(--teal-600), var(--teal-900) 65%);
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:56px;
+  position:relative;
+  overflow:hidden;
+}
+.brand-side::after{
+  content:"";
+  position:absolute;
+  inset:auto -10% -40% -10%;
+  height:220px;
+  background:
+    linear-gradient(135deg, rgba(217,164,65,.35) 25%, transparent 25%) 0 0/34px 34px,
+    linear-gradient(225deg, rgba(217,164,65,.35) 25%, transparent 25%) 0 0/34px 34px;
+  transform:rotate(-6deg);
+}
+.brand-mark{
+  width:56px;height:56px;
+  border:2px solid var(--gold-500);
+  transform:rotate(45deg);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:28px;
+}
+.brand-mark span{
+  transform:rotate(-45deg);
+  font-weight:800;font-size:22px;color:var(--gold-500);
+}
+.brand-title{
+  font-size:clamp(28px,4vw,40px);
+  font-weight:800;
+  letter-spacing:.5px;
+}
+.brand-sub{
+  margin-top:10px;
+  color:#CFE3DE;
+  font-size:15px;
+  max-width:360px;
+}
+
+.form-side{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:32px;
+}
+.login-card{
+  width:100%;
+  max-width:380px;
+}
+.login-card h2{
+  font-size:22px;
+  margin-bottom:6px;
+}
+.login-card p.hint{
+  color:var(--ink-soft);
+  font-size:13px;
+  margin-bottom:26px;
+}
+
+.field{margin-bottom:16px}
+.field label{
+  display:block;
+  font-size:13px;
+  font-weight:600;
+  color:var(--ink-soft);
+  margin-bottom:6px;
+}
+.field input{
+  width:100%;
+  padding:13px 14px;
+  border:1.5px solid var(--line);
+  border-radius:10px;
+  font-size:15px;
+  background:var(--paper);
+  transition:border-color .15s;
+}
+.field input:focus{
+  outline:none;
+  border-color:var(--teal-600);
+}
+
+.btn-primary{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:10px;
+  background:var(--teal-700);
+  color:#fff;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.2px;
+  transition:background .15s, transform .1s;
+}
+.btn-primary:hover{background:var(--teal-900)}
+.btn-primary:active{transform:scale(.98)}
+
+.btn-link{
+  display:block;
+  text-align:center;
+  margin-top:14px;
+  background:none;
+  border:none;
+  color:var(--teal-700);
+  font-size:13.5px;
+  font-weight:600;
+  text-decoration:underline;
+}
+
+.role-switch{
+  display:flex;
+  gap:8px;
+  margin:22px 0 22px;
+  border:1.5px solid var(--line);
+  border-radius:12px;
+  padding:4px;
+}
+.role-switch button{
+  flex:1;
+  border:none;
+  background:transparent;
+  padding:10px 8px;
+  border-radius:9px;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--ink-soft);
+  transition:.15s;
+}
+.role-switch button.active{
+  background:var(--gold-500);
+  color:var(--teal-900);
+}
+
+.error-msg{
+  display:none;
+  background:#FBE8E3;
+  color:var(--danger);
+  border:1px solid #F1C4B8;
+  padding:10px 12px;
+  border-radius:8px;
+  font-size:13px;
+  margin-bottom:16px;
+}
+.error-msg.show{display:block}
+
+.demo-note{
+  margin-top:22px;
+  font-size:12px;
+  color:var(--ink-soft);
+  background:#F1EEE3;
+  border-radius:8px;
+  padding:10px 12px;
+}
+
+/* ===== Modal (parolni tiklash) ===== */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(14,59,54,.55);
+  display:none;
+  align-items:center;justify-content:center;
+  padding:20px;
+  z-index:50;
+}
+.modal-overlay.show{display:flex}
+.modal-box{
+  background:var(--paper);
+  border-radius:var(--radius);
+  padding:28px;
+  width:100%;max-width:360px;
+  box-shadow:var(--shadow);
+}
+.modal-box h3{margin-bottom:6px;font-size:18px}
+.modal-box p{font-size:13px;color:var(--ink-soft);margin-bottom:18px}
+.modal-close{
+  margin-top:10px;
+  background:none;border:none;
+  color:var(--ink-soft);
+  font-size:13px;
+  text-decoration:underline;
+  width:100%;
+}
+.success-box{
+  display:none;
+  background:#E6F4EC;color:var(--ok);
+  border:1px solid #BFE3CD;
+  padding:10px 12px;border-radius:8px;font-size:13px;margin-bottom:14px;
+}
+.success-box.show{display:block}
+
+/* ===== PANEL umumiy (admin/shop) ===== */
+.topbar{
+  background:var(--teal-900);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:16px 24px;
+}
+.topbar .logo{
+  font-weight:800;
+  letter-spacing:.5px;
+  display:flex;align-items:center;gap:10px;
+}
+.topbar .logo .dot{width:10px;height:10px;background:var(--gold-500);border-radius:2px;transform:rotate(45deg)}
+.topbar .right{display:flex;align-items:center;gap:14px;font-size:13.5px}
+.btn-ghost{
+  background:transparent;
+  border:1.5px solid rgba(255,255,255,.35);
+  color:#fff;
+  padding:8px 14px;
+  border-radius:8px;
+  font-size:13px;
+  font-weight:600;
+}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+
+.container{max-width:1080px;margin:0 auto;padding:28px 20px 60px}
+.page-title{font-size:22px;font-weight:800;margin-bottom:4px}
+.page-sub{color:var(--ink-soft);font-size:13.5px;margin-bottom:24px}
+
+.tabs{display:flex;gap:6px;margin-bottom:22px;flex-wrap:wrap}
+.tabs button{
+  padding:9px 16px;
+  border:1.5px solid var(--line);
+  background:var(--paper);
+  border-radius:9px;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--ink-soft);
+}
+.tabs button.active{
+  background:var(--teal-700);
+  border-color:var(--teal-700);
+  color:#fff;
+}
+
+.card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px;
+}
+
+/* Mahsulot forma */
+.form-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-bottom:16px;
+}
+@media (max-width:600px){.form-grid{grid-template-columns:1fr}}
+.form-grid .full{grid-column:1/-1}
+
+/* Kategoriya bloklari (mahsulotlar kategoriyalar bo'yicha guruhlanadi) */
+.category-block{grid-column:1 / -1}
+.category-block + .category-block{margin-top:6px}
+.category-heading{
+  font-size:15.5px;
+  font-weight:800;
+  color:var(--teal-900);
+  margin-bottom:14px;
+  padding-bottom:8px;
+  border-bottom:2px solid var(--line);
+}
+
+/* Mahsulotlar grid */
+.products-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(200px,1fr));
+  gap:16px;
+}
+.products-grid > .category-block{
+  display:grid;
+  gap:24px;
+}
+.product-card{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.product-img{
+  height:140px;
+  background:var(--paper);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-size:13px;overflow:hidden;
+  padding:8px;
+}
+.product-img img{width:100%;height:100%;object-fit:contain;object-position:center}
+.product-emoji{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  border-radius:10px;
+}
+.product-body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.product-body h4{font-size:14.5px}
+.product-body .desc{font-size:12.5px;color:var(--ink-soft);flex:1}
+.product-body .price{font-weight:800;color:var(--teal-700);font-size:15px}
+.product-body .actions{display:flex;gap:8px;margin-top:6px}
+.btn-sm{
+  flex:1;
+  padding:8px 6px;
+  border-radius:7px;
+  border:1.5px solid var(--line);
+  background:var(--paper);
+  font-size:12.5px;
+  font-weight:700;
+}
+.btn-sm.primary{background:var(--teal-700);color:#fff;border-color:var(--teal-700)}
+.btn-sm.danger{color:var(--danger);border-color:#F1C4B8}
+.btn-sm.gold{background:var(--gold-500);color:var(--teal-900);border-color:var(--gold-500)}
+
+/* Jadval (buyurtmalar) */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--ink-soft);font-size:12px;text-transform:uppercase;letter-spacing:.4px}
+select.status-select{
+  padding:6px 8px;border-radius:7px;border:1.5px solid var(--line);font-size:12.5px;
+}
+.badge{
+  display:inline-block;padding:4px 10px;border-radius:20px;font-size:11.5px;font-weight:700;
+}
+.badge.yangi{background:#FDF0DA;color:var(--gold-600)}
+.badge.jarayonda{background:#DDEAF6;color:#2A6FA8}
+.badge.yetkazildi{background:#E1F3E6;color:var(--ok)}
+.badge.bekor{background:#FBE8E3;color:var(--danger)}
+
+.empty{
+  text-align:center;color:var(--ink-soft);font-size:13.5px;padding:40px 10px;
+}
+
+/* Savat */
+.cart-drawer{
+  position:fixed;right:0;top:0;bottom:0;
+  width:340px;max-width:92vw;
+  background:var(--paper);
+  box-shadow:-10px 0 30px rgba(0,0,0,.15);
+  transform:translateX(100%);
+  transition:transform .25s;
+  z-index:40;
+  display:flex;flex-direction:column;
+}
+.cart-drawer.open{transform:translateX(0)}
+.cart-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.cart-items{flex:1;overflow-y:auto;padding:14px 20px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.cart-item .qty-ctrl{display:flex;align-items:center;gap:8px}
+.cart-item .qty-ctrl button{width:24px;height:24px;border-radius:6px;border:1px solid var(--line);background:var(--ivory)}
+.cart-foot{padding:18px 20px;border-top:1px solid var(--line)}
+.cart-total{display:flex;justify-content:space-between;font-weight:800;margin-bottom:12px}
+.overlay-dim{position:fixed;inset:0;background:rgba(0,0,0,.3);display:none;z-index:35}
+.overlay-dim.show{display:block}
+
+.fab-cart{
+  position:fixed;bottom:24px;right:24px;
+  background:var(--teal-700);color:#fff;
+  border:none;border-radius:50px;
+  padding:14px 20px;font-weight:700;font-size:14px;
+  box-shadow:var(--shadow);
+  display:flex;align-items:center;gap:8px;
+  z-index:30;
+}
+.cart-count{
+  background:var(--gold-500);color:var(--teal-900);
+  border-radius:50%;width:20px;height:20px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;
+}
+
+.toast{
+  position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-20px);
+  background:var(--teal-900);color:#fff;
+  padding:12px 20px;border-radius:10px;font-size:13.5px;
+  opacity:0;pointer-events:none;transition:.25s;
+  z-index:60;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ==================================================
+   RESPONSIV / ADAPTIVE DIZAYN — barcha sahifalar uchun
+   ================================================== */
+
+/* ---- Planshet va kichik noutbuk: max-width 768px ---- */
+@media (max-width:768px){
+  .container{padding:22px 16px 50px}
+
+  .topbar{
+    padding:14px 16px;
+    flex-wrap:wrap;
+    row-gap:8px;
+  }
+  .topbar .logo{font-size:14.5px}
+  .topbar .right{font-size:12.5px;gap:10px}
+  .btn-ghost{padding:7px 12px;font-size:12.5px}
+
+  .page-title{font-size:19px}
+  .page-sub{font-size:13px;margin-bottom:18px}
+
+  .tabs{gap:6px}
+  .tabs button{flex:1;min-width:0;padding:9px 8px;font-size:12.5px}
+
+  .products-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:12px;
+  }
+  .product-img{height:120px}
+  .product-body{padding:12px}
+  .product-body h4{font-size:13.5px}
+  .product-body .price{font-size:14.5px}
+  .product-body .actions{flex-direction:column;gap:6px}
+  .btn-sm{width:100%}
+
+  .form-grid{grid-template-columns:1fr}
+
+  .card{padding:16px}
+
+  table{table-layout:fixed;width:100%}
+  th,td{padding:9px 6px;font-size:12px;word-break:break-word}
+
+  .cart-drawer{width:88vw;max-width:88vw}
+  .fab-cart{
+    right:16px;bottom:16px;
+    padding:12px 18px;font-size:13.5px;
+  }
+
+  .brand-side{padding:36px 24px}
+  .brand-title{font-size:30px}
+  .form-side{padding:24px}
+}
+
+/* ---- Telefon: max-width 480px ---- */
+@media (max-width:480px){
+  .container{padding:18px 12px 44px}
+
+  .topbar{padding:12px}
+  .topbar .logo{font-size:13px;gap:6px}
+  .topbar .right{font-size:11.5px;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+  .btn-ghost{padding:6px 10px;font-size:11.5px}
+
+  .page-title{font-size:17px}
+  .page-sub{font-size:12px;margin-bottom:16px}
+
+  .tabs button{font-size:11.5px;padding:8px 6px}
+
+  /* Mahsulot kartochkalari — 2 ustunli, ekranga moslashadi */
+  .products-grid{
+    grid-template-columns:repeat(2,1fr);
+    gap:8px;
+  }
+  .product-img{height:96px;font-size:11px}
+  .product-body{padding:9px;gap:5px}
+  .product-body h4{font-size:12.5px;line-height:1.3}
+  .product-body .desc{font-size:11px}
+  .product-body .price{font-size:13px}
+  .btn-sm{font-size:11px;padding:9px 4px}
+
+  .card{padding:14px}
+  .form-grid{gap:10px}
+  .field input{padding:11px 12px;font-size:14px}
+
+  /* Login sahifasi telefon uchun */
+  .login-wrap{grid-template-columns:1fr}
+  .brand-side{padding:28px 20px;min-height:180px}
+  .brand-mark{width:46px;height:46px;margin-bottom:18px}
+  .brand-title{font-size:24px}
+  .brand-sub{font-size:13px}
+  .form-side{padding:18px}
+  .login-card{max-width:100%}
+  .login-card h2{font-size:19px}
+  .role-switch{margin:16px 0}
+  .role-switch button{font-size:12px;padding:9px 4px}
+
+  .modal-box{padding:20px;max-width:100%}
+  .modal-box h3{font-size:16.5px}
+
+  /* Jadval — telefon ekraniga moslashadi, gorizontal scroll bo'lmaydi */
+  table{table-layout:fixed;width:100%}
+  th,td{padding:7px 4px;font-size:11px;word-break:break-word}
+  select.status-select{font-size:11px;padding:5px 4px;max-width:100%}
+  .badge{font-size:10.5px;padding:3px 7px}
+
+  /* Savat va buyurtma formasi telefon uchun */
+  .cart-drawer{width:100vw;max-width:100vw}
+  .cart-head{padding:14px 16px}
+  .cart-items{padding:10px 16px}
+  .cart-foot{padding:14px 16px}
+  .cart-item{font-size:12.5px}
+  .fab-cart{
+    right:12px;bottom:12px;
+    padding:11px 16px;font-size:13px;
+  }
+  .cart-count{width:18px;height:18px;font-size:10px}
+}

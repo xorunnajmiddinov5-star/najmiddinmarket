@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NAJMIDDIN MARKET — Do'kon</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo"><span class="dot"></span> NAJMIDDIN MARKET</div>
+  <div class="right">
+    <span>🛒 Oluvchi</span>
+    <button class="btn-ghost" id="logoutBtn">Chiqish</button>
+  </div>
+</div>
+<div class="ikat-strip"></div>
+
+<div class="container">
+  <div class="page-title">Mahsulotlar</div>
+  <div class="page-sub">Yoqqan mahsulotni savatga qo'shing va buyurtma bering</div>
+
+  <div class="tabs">
+    <button class="active" data-target="productsPanel">🛍 Do'kon</button>
+    <button data-target="myOrdersPanel">📦 Mening buyurtmalarim</button>
+  </div>
+
+  <div class="tab-panel" id="productsPanel">
+    <div class="products-grid" id="shopProductsGrid"></div>
+  </div>
+
+  <div class="tab-panel hidden" id="myOrdersPanel">
+    <div id="myOrdersList"></div>
+  </div>
+</div>
+
+<!-- Savat -->
+<button class="fab-cart" id="cartFab">🛒 Savat <span class="cart-count" id="cartCount">0</span></button>
+<div class="overlay-dim" id="overlayDim"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <strong>Savat</strong>
+    <button class="modal-close" id="closeCart" style="width:auto;margin:0">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Jami:</span><span id="cartTotal">0 so'm</span></div>
+    <button class="btn-primary" id="checkoutBtn">Buyurtma berish</button>
+  </div>
+</div>
+
+<!-- Buyurtma ma'lumotlari modali -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-box">
+    <h3>Buyurtma ma'lumotlari</h3>
+    <p>Buyurtmani rasmiylashtirish uchun ma'lumotlaringizni kiriting. Akkaunt kerak emas.</p>
+
+    <form id="checkoutForm">
+      <div class="field">
+        <label for="buyerNameInput">Ismingiz</label>
+        <input type="text" id="buyerNameInput" placeholder="Ismingiz" required>
+      </div>
+      <div class="field">
+        <label for="buyerPhoneInput">Telefon raqamingiz</label>
+        <input type="text" id="buyerPhoneInput" placeholder="+998 90 123 45 67" required>
+      </div>
+      <div class="field">
+        <label for="buyerAddressInput">Manzilingiz</label>
+        <input type="text" id="buyerAddressInput" placeholder="Shahar, tuman, ko'cha, uy" required>
+      </div>
+      <button type="submit" class="btn-primary">Buyurtmani tasdiqlash</button>
+    </form>
+    <button type="button" class="modal-close" id="checkoutModalClose">Bekor qilish</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="script.js"></script>
+<script>initShopPage();</script>
+</body>
+</html>
